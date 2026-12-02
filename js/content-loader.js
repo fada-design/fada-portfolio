@@ -57,15 +57,8 @@ class ContentLoader {
         return await this.loadContentFromHTML('./works.html', 'works-summary');
     }
 
-    async getBlogSummary() {
-        return `<div style="text-align: center; padding: 6rem 2rem; background: #f8f9fa; border-radius: 12px; margin-bottom: 4rem;">
-    <h2 style="font-size: 2rem; color: #2c5f7d; margin-bottom: 1rem;">ブログコンテンツ作成中</h2>
-    <p style="font-size: 1.1rem; color: #666; line-height: 1.8;">
-        現在、ブログコンテンツを準備しております。<br>
-        建築設計のヒントやプロジェクトの紹介など、有益な情報を定期的に更新予定です。<br>
-        今しばらくお待ちください。
-    </p>
-</div>`;
+    async getNewsSummary() {
+        return await this.loadContentFromHTML('./news.html', 'news-summary');
     }
 
     // ヘッダーとフッターのコンテンツ（静的）
@@ -94,7 +87,7 @@ class ContentLoader {
             <li><a href="about.html" data-page="about">会社概要</a></li>
             <li><a href="services.html" data-page="services">サービス</a></li>
             <li><a href="works.html" data-page="works">実績</a></li>
-            <li><a href="blog.html" data-page="blog">ブログ</a></li>
+            <li><a href="news.html" data-page="news">お知らせ</a></li>
             <li><a href="contact.html" data-page="contact">お問い合わせ</a></li>
         </ul>
     </nav>
@@ -117,7 +110,7 @@ class ContentLoader {
             <a href="about.html">会社概要</a>
             <a href="services.html">サービス</a>
             <a href="works.html">実績</a>
-            <a href="blog.html">ブログ</a>
+            <a href="news.html">お知らせ</a>
         </div>
         <div class="footer-section">
             <h4>お問い合わせ</h4>
@@ -159,8 +152,8 @@ class ContentLoader {
                 case 'works-summary':
                     content = await this.getWorksSummary();
                     break;
-                case 'blog-summary':
-                    content = await this.getBlogSummary();
+                case 'news-summary':
+                    content = await this.getNewsSummary();
                     break;
                 default:
                     content = '<p>コンテンツが見つかりません。</p>';
@@ -258,7 +251,7 @@ class ContentLoader {
                 { elementId: 'services-content', type: 'services-summary' },
                 { elementId: 'about-content', type: 'about-summary' },
                 { elementId: 'works-content', type: 'works-summary' },
-                { elementId: 'blog-content', type: 'blog-summary' }
+                { elementId: 'news-content', type: 'news-summary' }
             ];
 
             // 並行して読み込み

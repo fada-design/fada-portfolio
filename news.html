@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>お知らせ | 株式会社文山建築設計事務所 | FUMIYAMA ARCHITECTURE &amp; DESIGN ASSOCIATES</title>
+    <meta name="description" content="株式会社文山建築設計事務所からのお知らせ・新着情報をご案内します。">
+    <link rel="stylesheet" href="./css/style.css">
+    <style>
+        /* このページ固有のスタイル */
+
+        /* ページヘッダー */
+        .page-header {
+            background: #f8f9fa;
+            padding: 12rem 2rem 6rem;
+            text-align: center;
+        }
+
+        .page-title {
+            font-size: 3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #2c5f7d;
+        }
+
+        .page-subtitle {
+            font-size: 1.2rem;
+            color: #666;
+        }
+
+        /* セクション */
+        section {
+            padding: 6rem 2rem;
+        }
+
+        .news-intro {
+            max-width: 760px;
+            margin: 0 auto 4rem;
+            text-align: center;
+            color: #666;
+            line-height: 2;
+        }
+    </style>
+</head>
+<body>
+    <div id="header-placeholder"><!-- ヘッダーはJavaScriptで読み込まれます --></div>
+
+    <div class="page-header">
+        <h1 class="page-title">お知らせ</h1>
+        <p class="page-subtitle">News</p>
+    </div>
+
+    <section>
+        <div class="container">
+            <div class="news-intro">
+                <p>当事務所からのお知らせ、業務体制の変更、取り組みのご報告などを掲載しています。</p>
+            </div>
+
+            <!--
+                ここが「お知らせ」の唯一の原稿です。
+                トップページ（index.html）はこの #news-summary を読み込み、
+                上から3件だけを表示します。新しいお知らせは、この直下に
+                <article class="news-item"> ... </article> を追加してください（新しい順）。
+            -->
+            <div id="news-summary" class="news-list">
+
+                <article class="news-item">
+                    <div class="news-meta">
+                        <time class="news-date" datetime="2026-10-01">2026.10.01</time>
+                        <span class="news-category">会社情報</span>
+                    </div>
+                    <div class="news-body">
+                        <h3 class="news-title">法人化のお知らせ</h3>
+                        <p>このたび「文山建築設計事務所」は、2026年10月1日をもって法人化し、「株式会社文山建築設計事務所」へ組織変更いたしました。業務内容および担当者に変更はございません。引き続き変わらぬご愛顧を賜りますようお願い申し上げます。</p>
+                    </div>
+                </article>
+
+            </div>
+
+            <!--
+                お知らせを追加するときのひな形（コピーして上の #news-summary の中へ）
+
+                <article class="news-item">
+                    <div class="news-meta">
+                        <time class="news-date" datetime="2026-00-00">2026.00.00</time>
+                        <span class="news-category">お知らせ</span>
+                    </div>
+                    <div class="news-body">
+                        <h3 class="news-title">見出しをここに</h3>
+                        <p>本文をここに。</p>
+                    </div>
+                </article>
+
+                news-category に入れる区分の例：お知らせ／会社情報／業務実績／採用
+            -->
+        </div>
+    </section>
+
+    <div id="footer-placeholder">
+        <!-- フッターはJavaScriptで読み込まれます -->
+    </div>
+    <script src="./js/content-loader.js"></script>
+</body>
+</html>

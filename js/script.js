@@ -94,7 +94,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }, observerOptions);
     
     // アニメーション対象要素を監視
-    const animateElements = document.querySelectorAll('.service-item, .portfolio-item, .blog-item');
+    const animateElements = document.querySelectorAll('.service-item, .portfolio-item, .news-item');
     animateElements.forEach(el => {
         el.style.opacity = '0';
         el.style.transform = 'translateY(30px)';
