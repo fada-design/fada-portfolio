@@ -61,39 +61,52 @@
             color: #666;
         }
 
-        /* フィルタータブ */
-        .filter-tabs {
+        /* 発注者区分の見出し */
+        .works-category-block {
+            margin-bottom: 5rem;
+            /* 固定ヘッダーに見出しが隠れないようにする */
+            scroll-margin-top: 8rem;
+        }
+
+        .works-category-block:last-of-type {
+            margin-bottom: 0;
+        }
+
+        .works-category-heading {
             display: flex;
-            justify-content: center;
-            gap: 1rem;
-            margin-bottom: 4rem;
+            align-items: baseline;
             flex-wrap: wrap;
+            gap: 1rem;
+            padding-bottom: 1rem;
+            margin-bottom: 3rem;
+            border-bottom: 2px solid #2c5f7d;
         }
 
-        .filter-tab {
-            padding: 0.8rem 1.5rem;
-            background: white;
-            border: 2px solid #e0e0e0;
-            border-radius: 25px;
-            color: #666;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            cursor: pointer;
-            font-size: 0.9rem;
+        .works-category-heading h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #2c5f7d;
+            letter-spacing: 0.08em;
         }
 
-        .filter-tab.active,
-        .filter-tab:hover {
-            background: #2c5f7d;
-            color: white;
-            border-color: #2c5f7d;
+        .works-category-en {
+            font-size: 0.95rem;
+            color: #4a8fb5;
+            letter-spacing: 0.1em;
+        }
+
+        .works-category-note {
+            margin-left: auto;
+            font-size: 0.8rem;
+            color: #999;
+            letter-spacing: 0.02em;
         }
 
         /* 実績グリッド */
         .works-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-            gap: 3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
             margin-bottom: 4rem;
         }
 
@@ -110,7 +123,35 @@
             border-radius: 12px;
             overflow: hidden;
             border: 1px solid #e9ecef;
-            cursor: default;
+        }
+
+        .summary-link {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            height: 100%;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .summary-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(44, 95, 125, 0.15);
+        }
+
+        .summary-more {
+            display: inline-block;
+            margin-top: 1rem;
+            color: #4a8fb5;
+            font-size: 0.9rem;
+            letter-spacing: 0.04em;
+        }
+
+        .summary-link:hover .summary-more {
+            color: #2c5f7d;
+        }
+
+        .summary-more::after {
+            content: " →";
         }
 
         .summary-image {
@@ -145,6 +186,9 @@
 
         /* 実績プロジェクト専用スタイル */
         .work-item {
+            display: flex;
+            flex-direction: row-reverse;  /* 写真を右端に配置 */
+            align-items: flex-start;
             background: white;
             border-radius: 12px;
             overflow: hidden;
@@ -160,7 +204,11 @@
         }
 
         .work-image {
-            height: 220px;
+            flex: 0 0 280px;
+            height: 200px;
+            align-self: center;  /* 右側の余白を上下に均等配分 */
+            margin: 2rem 2rem 2rem 0;
+            border-radius: 8px;
             position: relative;
             overflow: hidden;
             background: #f8f9fa;
@@ -199,18 +247,19 @@
         }
 
         .work-category {
-            position: absolute;
-            top: 1rem;
-            left: 1rem;
-            background: rgba(44, 95, 125, 0.9);
+            display: inline-block;
+            background: #2c5f7d;
             color: white;
-            padding: 0.3rem 0.8rem;
+            padding: 0.25rem 0.8rem;
             border-radius: 15px;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 500;
+            letter-spacing: 0.03em;
         }
 
         .work-info {
+            flex: 1 1 auto;
+            min-width: 0;
             padding: 2rem;
         }
 
@@ -223,6 +272,7 @@
 
         .work-meta {
             display: flex;
+            align-items: center;
             gap: 1rem;
             margin-bottom: 1rem;
             flex-wrap: wrap;
@@ -236,7 +286,7 @@
         .work-info p {
             color: #666;
             line-height: 1.7;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.25rem;
         }
 
         .work-details h4 {
@@ -269,42 +319,6 @@
             font-size: 0.9rem;
             color: #666;
         }
-
-        /* 実績数値セクション */
-        .stats-section {
-            background: #2c5f7d;
-            color: white;
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 3rem;
-        }
-
-        .stat-item {
-            text-align: center;
-        }
-
-        .stat-number {
-            font-size: 3rem;
-            font-weight: 700;
-            color: white;
-            margin-bottom: 0.5rem;
-        }
-
-        .stat-label {
-            font-size: 1.2rem;
-            font-weight: 600;
-            color: #bdc3c7;
-            margin-bottom: 0.5rem;
-        }
-
-        .stat-description {
-            font-size: 0.9rem;
-            color: #bdc3c7;
-        }
-
 
         /* フッター */
         footer {
@@ -356,13 +370,20 @@
                 font-size: 2rem;
             }
 
-            .works-grid,
             .works-summary-grid {
                 grid-template-columns: 1fr;
                 gap: 2rem;
             }
+
+            .works-grid {
+                gap: 2rem;
+            }
+
+            .work-item {
+                flex-direction: column;
+                align-items: stretch;
+            }
             
-            .stats-grid,
             .footer-content {
                 grid-template-columns: 1fr;
             }
@@ -379,17 +400,23 @@
                 padding: 4rem 2rem;
             }
 
-            .filter-tabs {
-                gap: 0.5rem;
+            .works-category-heading h2 {
+                font-size: 1.4rem;
             }
 
-            .filter-tab {
-                padding: 0.6rem 1rem;
-                font-size: 0.8rem;
+            .works-category-note {
+                font-size: 0.72rem;
+            }
+
+            .works-category-block {
+                margin-bottom: 3.5rem;
             }
             
             .work-image {
+                flex: 1 1 auto;
                 height: 200px;
+                margin: 0;
+                border-radius: 0;
             }
             
             .summary-image {
@@ -399,7 +426,6 @@
 
         @media (max-width: 480px) {
             .works-grid {
-                grid-template-columns: 1fr;
                 gap: 1.5rem;
             }
             
@@ -428,8 +454,7 @@
             }
         }
 
-        .work-item,
-        .stat-item {
+        .work-item {
             animation: fadeInUp 0.6s ease-out;
         }
     </style>
@@ -449,344 +474,240 @@
                 <p>住宅から商業施設、公共建築まで、多岐にわたる分野での実績をご覧いただけます。</p>
             </div>
 
-            <div class="filter-tabs">
-                <button class="filter-tab active">すべて</button>
-                <button class="filter-tab">オフィス</button>
-                <button class="filter-tab">商業施設</button>
-                <button class="filter-tab">公共建築</button>
-                <button class="filter-tab">改修工事</button>
-            </div>
-
             <div id="works-summary" class="works-summary-grid">
                 <div class="summary-item">
-                    <div class="summary-image">
-                        <img src="./images/works/民間プロジェクト.jpg" alt="民間プロジェクト">
-                    </div>
-                    <div class="summary-info">
-                        <h3>民間プロジェクト</h3>
-                        <p>オフィス・商業施設・店舗など ｜ 累積7件</p>
-                    </div>
+                    <a class="summary-link" href="works.html#works-private">
+                        <div class="summary-image">
+                            <img src="./images/works/民間プロジェクト.jpg" alt="民間プロジェクト">
+                        </div>
+                        <div class="summary-info">
+                            <h3>民間</h3>
+                            <p>オフィス・商業施設・店舗・住宅など</p>
+                            <span class="summary-more">実績を見る</span>
+                        </div>
+                    </a>
                 </div>
                 <div class="summary-item">
-                    <div class="summary-image">
-                        <img src="./images/works/公共プロジェクト.jpg" alt="公共プロジェクト">
-                    </div>
-                    <div class="summary-info">
-                        <h3>公共プロジェクト</h3>
-                        <p>庁舎・施設・保育所など ｜ 累積13件</p>
-                    </div>
-                </div>
-                <div class="summary-item">
-                    <div class="summary-image">
-                        <img src="./images/works/調査プロジェクト.jpg" alt="調査プロジェクト">
-                    </div>
-                    <div class="summary-info">
-                        <h3>調査プロジェクト</h3>
-                        <p>環境調査・建物診断など ｜ 累積15件</p>
-                    </div>
+                    <a class="summary-link" href="works.html#works-public">
+                        <div class="summary-image">
+                            <img src="./images/works/公共プロジェクト.jpg" alt="公共プロジェクト">
+                        </div>
+                        <div class="summary-info">
+                            <h3>公共</h3>
+                            <p>庁舎・公共施設・保育所など</p>
+                            <span class="summary-more">実績を見る</span>
+                        </div>
+                    </a>
                 </div>
             </div>
 
-            <div class="works-grid">
-                <div class="work-item">
-                    <div class="work-image">
-                        <div class="work-category">オフィス</div>
-                        <img src="./images/works/枚方信用金庫くずは支店.jpg" alt="枚方信用金庫くずは支店">
-                    </div>
-                    <div class="work-info">
-                        <h3>枚方信用金庫くずは支店</h3>
-                        <div class="work-meta">
-                            <span>📍 大阪府枚方市</span>
-                            <span>📅 2022年</span>
+            <div class="works-category-block" id="works-private">
+                <div class="works-category-heading">
+                    <h2>民間</h2>
+                    <span class="works-category-en">Private</span>
+                    <span class="works-category-note">写真はイメージの場合もあります</span>
+                </div>
+                <div class="works-grid">
+                    <div class="work-item">
+                        <div class="work-image">
+                            <img src="./images/works/枚方信用金庫くずは支店.jpg" alt="枚方信用金庫くずは支店">
                         </div>
-                        <p>地域最大の金融機関の重要な旗艦店。駅前ロータリーからの人の流れをに沿ったエントランスと、吹き抜きのペンダント照明が特徴的な店舗です。</p>
-                        <div class="work-details">
-                            <h4>プロジェクト詳細</h4>
-                            <div class="work-specs">
-                                <div class="work-spec">
-                                    <span class="spec-label">構造：</span>
-                                    <span class="spec-value">RC造3階（13階建集合住宅の低層部）</span>
-                                </div>
-                                <div class="work-spec">
-                                    <span class="spec-label">延床面積：</span>
-                                    <span class="spec-value">200㎡</span>
+                        <div class="work-info">
+                            <h3>枚方信用金庫くずは支店</h3>
+                            <div class="work-meta">
+                                <div class="work-category">オフィス</div>
+                                <span>大阪府枚方市</span>
+                                <span>2022年</span>
+                            </div>
+                            <p>駅前の人の流れに沿ったエントランスと、吹き抜けのペンダント照明が特徴の旗艦店。</p>
+                            <div class="work-details">
+                                <h4>プロジェクト詳細</h4>
+                                <div class="work-specs">
+                                    <div class="work-spec">
+                                        <span class="spec-label">構造：</span>
+                                        <span class="spec-value">RC造3階（13階建集合住宅の低層部）</span>
+                                    </div>
+                                    <div class="work-spec">
+                                        <span class="spec-label">延床面積：</span>
+                                        <span class="spec-value">200㎡</span>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <div class="work-item">
-                    <div class="work-image">
-                        <div class="work-category">商業施設</div>
-                        <img src="./images/works/ヘアサロン Macherie Ange.jpg" alt="ヘアサロン Macherie Ange">
-                    </div>
-                    <div class="work-info">
-                        <h3>ヘアサロン Macherie Ange</h3>
-                        <div class="work-meta">
-                            <span>📍 大阪市阿倍野区</span>
-                            <span>📅 2024年</span>
+                    <div class="work-item">
+                        <div class="work-image">
+                            <img src="./images/works/ヘアサロン Macherie Ange.jpg" alt="ヘアサロン Macherie Ange">
                         </div>
-                        <p>都市の中にある癒しと美容を提供するオアシスのような店舗です。フェミニンとクールが共存する間接照明の演出を取り入れた空間を創出。お客様にとって居心地の良い空間を実現しました。</p>
-                        <div class="work-details">
-                            <h4>プロジェクト詳細</h4>
-                            <div class="work-specs">
-                                <div class="work-spec">
-                                    <span class="spec-label">構造：</span>
-                                    <span class="spec-value">木造</span>
-                                </div>
-                                <div class="work-spec">
-                                    <span class="spec-label">延床面積：</span>
-                                    <span class="spec-value">30㎡</span>
+                        <div class="work-info">
+                            <h3>ヘアサロン Macherie Ange</h3>
+                            <div class="work-meta">
+                                <div class="work-category">商業施設</div>
+                                <span>大阪市阿倍野区</span>
+                                <span>2024年</span>
+                            </div>
+                            <p>フェミニンとクールが共存する、間接照明を効かせた都市のオアシス。</p>
+                            <div class="work-details">
+                                <h4>プロジェクト詳細</h4>
+                                <div class="work-specs">
+                                    <div class="work-spec">
+                                        <span class="spec-label">構造：</span>
+                                        <span class="spec-value">木造</span>
+                                    </div>
+                                    <div class="work-spec">
+                                        <span class="spec-label">延床面積：</span>
+                                        <span class="spec-value">30㎡</span>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <div class="work-item">
-                    <div class="work-image">
-                        <div class="work-category">公共建築</div>
-                        <img src="./images/works/水処理センター周辺施設.jpg" alt="水処理センター周辺施設">
-                    </div>
-                    <div class="work-info">
-                        <h3>水処理センター周辺施設</h3>
-                        <div class="work-meta">
-                            <span>📍 大阪府</span>
-                            <span>📅 2023年</span>
+                    <div class="work-item">
+                        <div class="work-image">
+                            <img src="./images/works/NAGAREMACHI-HOUSE.jpg" alt="NAGAREMACHI-HOUSE">
                         </div>
-                        <p>地域住民の交流拠点として機能する多目的施設。バリアフリー設計により、あらゆる世代の方々が利用しやすい空間を実現しました。</p>
-                        <div class="work-details">
-                            <h4>プロジェクト詳細</h4>
-                            <div class="work-specs">
-                                <div class="work-spec">
-                                    <span class="spec-label">構造：</span>
-                                    <span class="spec-value">RC造3階・鉄骨造</span>
-                                </div>
-                                <div class="work-spec">
-                                    <span class="spec-label">延床面積：</span>
-                                    <span class="spec-value">850㎡</span>
+                        <div class="work-info">
+                            <h3>NAGAREMACHI-HOUSE</h3>
+                            <div class="work-meta">
+                                <div class="work-category">住宅</div>
+                                <span>大阪市</span>
+                                <span>2022年</span>
+                            </div>
+                            <p>敷地の高低差を活かし、各階から異なる景色を楽しめる住宅。</p>
+                            <div class="work-details">
+                                <h4>プロジェクト詳細</h4>
+                                <div class="work-specs">
+                                    <div class="work-spec">
+                                        <span class="spec-label">構造：</span>
+                                        <span class="spec-value">鉄骨造3階</span>
+                                    </div>
+                                    <div class="work-spec">
+                                        <span class="spec-label">延床面積：</span>
+                                        <span class="spec-value">145㎡</span>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <div class="work-item">
-                    <div class="work-image">
-                        <div class="work-category">住宅</div>
-                        <img src="./images/works/NAGAREMACHI-HOUSE.jpg" alt="NAGAREMACHI-HOUSE">
-                    </div>
-                    <div class="work-info">
-                        <h3>NAGAREMACHI-HOUSE</h3>
-                        <div class="work-meta">
-                            <span>📍 大阪市</span>
-                            <span>📅 2022年</span>
+                    <div class="work-item">
+                        <div class="work-image">
+                            <img src="./images/works/阿南市古民家再生プロジェクト.jpg" alt="阿南市古民家再生プロジェクト">
                         </div>
-                        <p>敷地の高低差を活かし、各階から異なる景色を楽しめる住宅。省エネルギー性能にも配慮した環境に優しい設計が特徴です。</p>
-                        <div class="work-details">
-                            <h4>プロジェクト詳細</h4>
-                            <div class="work-specs">
-                                <div class="work-spec">
-                                    <span class="spec-label">構造：</span>
-                                    <span class="spec-value">鉄骨造3階</span>
-                                </div>
-                                <div class="work-spec">
-                                    <span class="spec-label">延床面積：</span>
-                                    <span class="spec-value">145㎡</span>
-                                </div>
+                        <div class="work-info">
+                            <h3>阿南市古民家再生プロジェクト</h3>
+                            <div class="work-meta">
+                                <div class="work-category">リノベーション</div>
+                                <span>徳島県阿南市</span>
+                                <span>2023年</span>
                             </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="work-item">
-                    <div class="work-image">
-                        <div class="work-category">リノベーション</div>
-                        <img src="./images/works/阿南市古民家再生プロジェクト.jpg" alt="阿南市古民家再生プロジェクト">
-                    </div>
-                    <div class="work-info">
-                        <h3>阿南市古民家再生プロジェクト</h3>
-                        <div class="work-meta">
-                            <span>📍 徳島県阿南市</span>
-                            <span>📅 2023年</span>
-                        </div>
-                        <p>築80年の古民家を現代的な住宅にリノベーション。伝統的な梁や柱を活かしながら、現代の生活スタイルに合わせた機能的な空間を創出しました。</p>
-                        <div class="work-details">
-                            <h4>プロジェクト詳細</h4>
-                            <div class="work-specs">
-                                <div class="work-spec">
-                                    <span class="spec-label">構造：</span>
-                                    <span class="spec-value">木造平屋建</span>
-                                </div>
-                                <div class="work-spec">
-                                    <span class="spec-label">延床面積：</span>
-                                    <span class="spec-value">180㎡</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="work-item">
-                    <div class="work-image">
-                        <div class="work-category">商業施設</div>
-                        <img src="./images/works/植物園トイレ設計.jpg" alt="植物園トイレ設計">
-                    </div>
-                    <div class="work-info">
-                        <h3>植物園トイレ設計</h3>
-                        <div class="work-meta">
-                            <span>📍 大阪府河内長野市</span>
-                            <span>📅 2022年</span>
-                        </div>
-                        <p>植物園の施設の中のトイレとして癒しを感じるニュートラルな空間。豪華な壁と陶器を使用し、エレガントと落ち着きのある空間を演出しています。</p>
-                        <div class="work-details">
-                            <h4>プロジェクト詳細</h4>
-                            <div class="work-specs">
-                                <div class="work-spec">
-                                    <span class="spec-label">構造：</span>
-                                    <span class="spec-value">RC造</span>
-                                </div>
-                                <div class="work-spec">
-                                    <span class="spec-label">延床面積：</span>
-                                    <span class="spec-value">40㎡</span>
+                            <p>築80年の古民家を、伝統的な梁や柱を活かして現代の住まいに再生。</p>
+                            <div class="work-details">
+                                <h4>プロジェクト詳細</h4>
+                                <div class="work-specs">
+                                    <div class="work-spec">
+                                        <span class="spec-label">構造：</span>
+                                        <span class="spec-value">木造平屋建</span>
+                                    </div>
+                                    <div class="work-spec">
+                                        <span class="spec-label">延床面積：</span>
+                                        <span class="spec-value">180㎡</span>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
+
+            <div class="works-category-block" id="works-public">
+                <div class="works-category-heading">
+                    <h2>公共</h2>
+                    <span class="works-category-en">Public</span>
+                    <span class="works-category-note">写真はイメージの場合もあります</span>
+                </div>
+                <div class="works-grid">
+                    <div class="work-item">
+                        <div class="work-image">
+                            <img src="./images/works/水処理センター周辺施設.jpg" alt="水処理センター周辺施設">
+                        </div>
+                        <div class="work-info">
+                            <h3>水処理センター周辺施設</h3>
+                            <div class="work-meta">
+                                <div class="work-category">公共建築</div>
+                                <span>大阪府</span>
+                                <span>2023年</span>
+                            </div>
+                            <p>バリアフリー設計により全世代が利用しやすい、地域住民の交流拠点。</p>
+                            <div class="work-details">
+                                <h4>プロジェクト詳細</h4>
+                                <div class="work-specs">
+                                    <div class="work-spec">
+                                        <span class="spec-label">構造：</span>
+                                        <span class="spec-value">RC造3階・鉄骨造</span>
+                                    </div>
+                                    <div class="work-spec">
+                                        <span class="spec-label">延床面積：</span>
+                                        <span class="spec-value">850㎡</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="work-item">
+                        <div class="work-image">
+                            <img src="./images/works/植物園トイレ設計.jpg" alt="植物園トイレ設計">
+                        </div>
+                        <div class="work-info">
+                            <h3>植物園トイレ設計</h3>
+                            <div class="work-meta">
+                                <div class="work-category">商業施設</div>
+                                <span>大阪府河内長野市</span>
+                                <span>2022年</span>
+                            </div>
+                            <p>壁と陶器の素材で落ち着きを持たせた、植物園内のニュートラルな空間。</p>
+                            <div class="work-details">
+                                <h4>プロジェクト詳細</h4>
+                                <div class="work-specs">
+                                    <div class="work-spec">
+                                        <span class="spec-label">構造：</span>
+                                        <span class="spec-value">RC造</span>
+                                    </div>
+                                    <div class="work-spec">
+                                        <span class="spec-label">延床面積：</span>
+                                        <span class="spec-value">40㎡</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
         </div>
     </section>
 
-    <section class="stats-section">
-        <div class="container">
-            <h2 class="section-title">実績数値</h2>
-            <p class="section-subtitle">Project Statistics</p>
-            <div class="stats-grid">
-                <div class="stat-item">
-                    <div class="stat-number">35+</div>
-                    <div class="stat-label">プロジェクト数</div>
-                    <div class="stat-description">設立以来の累計実績</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number">12</div>
-                    <div class="stat-label">年間</div>
-                    <div class="stat-description">継続的な実績</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number">95%</div>
-                    <div class="stat-label">満足度</div>
-                    <div class="stat-description">お客様満足度</div>
-                </div>
-            </div>
-        </div>
-    </section>
 
 
     <div id="footer-placeholder"><!-- フッターはJavaScriptで読み込まれます --></div>
 
     <script src="./js/content-loader.js"></script>
     <script>
-        // フィルター機能
-        document.addEventListener('DOMContentLoaded', function() {
-            const filterTabs = document.querySelectorAll('.filter-tab');
-            const workItems = document.querySelectorAll('.work-item');
-            const worksSummary = document.getElementById('works-summary');
-
-            // カテゴリーマッピング
-            const categoryMap = {
-                'すべて': 'all',
-                'オフィス': 'オフィス',
-                '商業施設': '商業施設',
-                '公共建築': '公共建築',
-                '改修工事': 'リノベーション',
-                '住宅': '住宅'
-            };
-
-            filterTabs.forEach(tab => {
-                tab.addEventListener('click', function() {
-                    // アクティブタブの更新
-                    filterTabs.forEach(t => t.classList.remove('active'));
-                    this.classList.add('active');
-
-                    const selectedCategory = this.textContent;
-                    const mappedCategory = categoryMap[selectedCategory] || selectedCategory;
-
-                    // 見出しセクションの表示/非表示
-                    if (worksSummary) {
-                        if (selectedCategory === 'すべて') {
-                            worksSummary.style.display = 'grid';
-                        } else {
-                            worksSummary.style.display = 'none';
-                        }
-                    }
-
-                    // フィルタリング
-                    workItems.forEach(item => {
-                        if (selectedCategory === 'すべて') {
-                            item.style.display = 'block';
-                        } else {
-                            const itemCategory = item.querySelector('.work-category');
-                            if (itemCategory && itemCategory.textContent === mappedCategory) {
-                                item.style.display = 'block';
-                            } else {
-                                item.style.display = 'none';
-                            }
-                        }
-                    });
-
-                    // グリッドの再レイアウトをトリガー
-                    const worksGrid = document.querySelector('.works-grid');
-                    if (worksGrid) {
-                        // 一時的にdisplay:noneにしてから戻すことで再レンダリングを強制
-                        worksGrid.style.display = 'none';
-                        setTimeout(() => {
-                            worksGrid.style.display = 'grid';
-                        }, 10);
-                    }
+        // 区分カードのクリック：同じページ内ならリロードせずスクロールする
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('#works-summary a[href*="works.html#"]').forEach(function (a) {
+                a.addEventListener('click', function (e) {
+                    var id = this.getAttribute('href').split('#')[1];
+                    var target = document.getElementById(id);
+                    if (!target) return;  // 対象が無ければ通常のページ遷移に任せる
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    history.replaceState(null, '', '#' + id);
                 });
             });
-
-            // 住宅カテゴリー用のタブがない場合の処理
-            const hasResidentialTab = Array.from(filterTabs).some(tab => tab.textContent === '住宅');
-            if (!hasResidentialTab) {
-                // 住宅プロジェクトがある場合、住宅タブを追加
-                const hasResidential = Array.from(workItems).some(item => {
-                    const category = item.querySelector('.work-category');
-                    return category && category.textContent === '住宅';
-                });
-
-                if (hasResidential) {
-                    const filterContainer = document.querySelector('.filter-tabs');
-                    if (filterContainer) {
-                        const residentialTab = document.createElement('button');
-                        residentialTab.className = 'filter-tab';
-                        residentialTab.textContent = '住宅';
-                        filterContainer.appendChild(residentialTab);
-
-                        // イベントリスナーを追加
-                        residentialTab.addEventListener('click', function() {
-                            filterTabs.forEach(t => t.classList.remove('active'));
-                            this.classList.add('active');
-
-                            // 見出しセクションを非表示
-                            if (worksSummary) {
-                                worksSummary.style.display = 'none';
-                            }
-
-                            workItems.forEach(item => {
-                                const itemCategory = item.querySelector('.work-category');
-                                if (itemCategory && itemCategory.textContent === '住宅') {
-                                    item.style.display = 'block';
-                                } else {
-                                    item.style.display = 'none';
-                                }
-                            });
-                        });
-                    }
-                }
-            }
         });
     </script>
 </body>

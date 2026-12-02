@@ -368,7 +368,35 @@
             border-radius: 12px;
             overflow: hidden;
             border: 1px solid #e9ecef;
-            cursor: default;
+        }
+
+        .summary-link {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            height: 100%;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .summary-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(44, 95, 125, 0.15);
+        }
+
+        .summary-more {
+            display: inline-block;
+            margin-top: 1rem;
+            color: #4a8fb5;
+            font-size: 0.9rem;
+            letter-spacing: 0.04em;
+        }
+
+        .summary-link:hover .summary-more {
+            color: #2c5f7d;
+        }
+
+        .summary-more::after {
+            content: " →";
         }
 
         .summary-image {
@@ -595,13 +623,13 @@
 
     <section id="news">
         <div class="container">
-            <h2 class="section-title">お知らせ</h2>
+            <h2 class="section-title">新着情報</h2>
             <p class="section-subtitle">News</p>
             <div id="news-content" class="news-list news-list--summary">
                 <!-- コンテンツはJavaScriptで読み込まれます（news.html の #news-summary から最新3件） -->
             </div>
             <div class="news-more">
-                <a href="news.html">お知らせ一覧へ</a>
+                <a href="news.html">新着情報一覧へ</a>
             </div>
         </div>
     </section>

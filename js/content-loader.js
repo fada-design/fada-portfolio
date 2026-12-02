@@ -87,7 +87,7 @@ class ContentLoader {
             <li><a href="about.html" data-page="about">会社概要</a></li>
             <li><a href="services.html" data-page="services">サービス</a></li>
             <li><a href="works.html" data-page="works">実績</a></li>
-            <li><a href="news.html" data-page="news">お知らせ</a></li>
+            <li><a href="news.html" data-page="news">新着情報</a></li>
             <li><a href="contact.html" data-page="contact">お問い合わせ</a></li>
         </ul>
     </nav>
@@ -110,7 +110,7 @@ class ContentLoader {
             <a href="about.html">会社概要</a>
             <a href="services.html">サービス</a>
             <a href="works.html">実績</a>
-            <a href="news.html">お知らせ</a>
+            <a href="news.html">新着情報</a>
         </div>
         <div class="footer-section">
             <h4>お問い合わせ</h4>
