@@ -209,61 +209,6 @@
             line-height: 1.6;
         }
 
-        /* 専門分野セクション */
-        .expertise-section {
-            background: white;
-        }
-
-        .expertise-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-
-        .expertise-item {
-            padding: 2rem;
-            background: white;
-            border-radius: 12px;
-            border: 1px solid #f0f0f0;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .expertise-item::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 0;
-            width: 4px;
-            height: 100%;
-            background: linear-gradient(180deg, #2c5f7d 0%, #4a8fb5 100%);
-            transform: scaleY(0);
-            transition: transform 0.3s ease;
-        }
-
-        .expertise-item:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(44, 95, 125, 0.12);
-            border-color: #e8f0f5;
-        }
-
-        .expertise-item:hover::before {
-            transform: scaleY(1);
-        }
-
-        .expertise-item h4 {
-            font-size: 1.2rem;
-            font-weight: 600;
-            color: #2c5f7d;
-            margin-bottom: 0.5rem;
-        }
-
-        .expertise-item p {
-            color: #666;
-            line-height: 1.6;
-        }
-
         /* フッター */
         footer {
             background: #1a1a1a;
@@ -316,7 +261,6 @@
 
             .services-grid,
             .process-grid,
-            .expertise-grid,
             .footer-content {
                 grid-template-columns: 1fr;
             }
@@ -347,8 +291,7 @@
         }
 
         .service-card,
-        .process-step,
-        .expertise-item {
+        .process-step {
             animation: fadeInUp 0.6s ease-out;
         }
     </style>
@@ -366,23 +309,39 @@
     <section>
         <div class="container">
             <div class="services-overview">
-                <p>株式会社文山建築設計事務所では、お客様のニーズに応じた多様な建築サービスを提供しています。</p>
-                <p>住宅から商業施設、公共建築まで、幅広い分野での豊富な経験と専門知識を活かし、お客様の理想を現実に変える建築設計を行います。</p>
+                <p>私たちは、建物の真価を引き出す設計事務所です。</p>
+                <p>調査・診断から設計、監理までを一貫して手がけ、建物の性能と価値を高めます。</p>
             </div>
 
             <div id="services-summary" class="services-grid">
                 <div class="service-card">
-                    <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M12 7v2"/><path d="M10.9 6.7 5 21"/><path d="M13.1 6.7 19 21"/><path d="M7.5 14.5a9.6 9.6 0 0 0 9 0"/></svg></div>
+                    <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v4.5"/><path d="M2 21h9"/><path d="M7.5 8h2M7.5 12h2M7.5 16h2"/><circle cx="16.5" cy="15.5" r="3.5"/><path d="m19 18 3 3"/></svg></div>
+                    <h3>建物調査・診断</h3>
+                    <p>既存建物の状態を専門的な視点で調査・診断します。建物の健康状態を把握し、適切な改修・修繕計画をご提案いたします。</p>
+                    <div class="service-features">
+                        <h4>調査・診断種別</h4>
+                        <ul>
+                            <li>法12条定期報告</li>
+                            <li>耐震診断</li>
+                            <li>劣化状況調査</li>
+                            <li>既存住宅状況調査</li>
+                            <li>改修計画立案</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19l1-4L16.5 4.5a2.12 2.12 0 0 1 3 3L9 18z"/><path d="M15 6l3 3"/><path d="M13 20h7"/></svg></div>
                     <h3>建築設計</h3>
                     <p>オフィスから商業施設、公共建築まで、あらゆる建築物の設計を手がけます。お客様のご要望をお伺いし、機能性と美しさを兼ね備えた建築を提案いたします。</p>
                     <div class="service-features">
-                        <h4>主な対応分野</h4>
+                        <h4>設計種別</h4>
                         <ul>
-                            <li>戸建住宅・集合住宅</li>
-                            <li>店舗・オフィス</li>
-                            <li>商業施設・複合施設</li>
-                            <li>公共建築・プラント施設</li>
-                            <li>工場・倉庫</li>
+                            <li>開発工事設計</li>
+                            <li>用途変更、計画変更設計</li>
+                            <li>新築工事設計</li>
+                            <li>改修工事設計</li>
+                            <li>テナントB・C工事設計</li>
                         </ul>
                     </div>
                 </div>
@@ -403,70 +362,6 @@
                     </div>
                 </div>
 
-                <div class="service-card">
-                    <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v4.5"/><path d="M2 21h9"/><path d="M7.5 8h2M7.5 12h2M7.5 16h2"/><circle cx="16.5" cy="15.5" r="3.5"/><path d="m19 18 3 3"/></svg></div>
-                    <h3>建物調査・診断</h3>
-                    <p>既存建物の状態を専門的な視点で調査・診断します。建物の健康状態を把握し、適切な改修・修繕計画をご提案いたします。</p>
-                    <div class="service-features">
-                        <h4>調査・診断種別</h4>
-                        <ul>
-                            <li>法12条定期報告</li>
-                            <li>耐震診断</li>
-                            <li>劣化状況調査</li>
-                            <li>既存住宅状況調査</li>
-                            <li>改修計画立案</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg></div>
-                    <h3>リノベーション</h3>
-                    <p>既存建物の価値を最大限に活かしながら、現代のニーズに合わせた改修・リノベーション設計を行います。</p>
-                    <div class="service-features">
-                        <h4>対応範囲</h4>
-                        <ul>
-                            <li>商業施設改修</li>
-                            <li>耐震補強設計</li>
-                            <li>バリアフリー改修</li>
-                            <li>省エネ改修</li>
-                            <li>内外装リニューアル工事</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg></div>
-                    <h3>コンサルティング</h3>
-                    <p>建築に関する専門的な知識を活かし、企画段階から運営まで総合的なコンサルティングを提供します。</p>
-                    <div class="service-features">
-                        <h4>計画業務</h4>
-                        <ul>
-                            <li>事業計画策定支援</li>
-                            <li>法規相談・行政手続き支援</li>
-                            <li>建築技術相談</li>
-                            <li>不動産活用相談</li>
-                            <li>建設コスト相談</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></div>
-                    <h3>環境配慮設計</h3>
-                    <p>持続可能な社会の実現に向け、省エネルギーや環境負荷軽減を考慮した建築設計を提案します。</p>
-                    <div class="service-features">
-                        <h4>環境対策</h4>
-                        <ul>
-                            <li>省エネルギー設計</li>
-                            <li>自然建材の活用</li>
-                            <li>雨水利用システム</li>
-                            <li>サーカディアン照明設計</li>
-                            <li>緑化計画</li>
-                        </ul>
-                    </div>
-                </div>
-
             </div>
         </div>
     </section>
@@ -478,66 +373,33 @@
             <div class="process-grid">
                 <div class="process-step">
                     <div class="process-number">1</div>
-                    <h4>初回相談</h4>
-                    <p>お客様のご要望やご予算、スケジュールなどをお聞かせいただき、プロジェクトの概要を把握します。</p>
+                    <h4>ご相談</h4>
+                    <p>ご要望やご予算、スケジュールをうかがい、建物と計画の課題を整理します。</p>
                 </div>
                 <div class="process-step">
                     <div class="process-number">2</div>
-                    <h4>現地調査・企画</h4>
-                    <p>建設予定地の調査を行い、法規制や周辺環境を考慮した基本企画を立案します。</p>
+                    <h4>基本計画</h4>
+                    <p>現地と法規制を確認し、建物の方向性と計画の大枠をまとめます。</p>
                 </div>
                 <div class="process-step">
                     <div class="process-number">3</div>
                     <h4>基本設計</h4>
-                    <p>建物の基本的な構成や外観デザインを決定し、設計図書を作成します。</p>
+                    <p>基本計画をもとに、建物の真価を引き出す設計の骨格を固めます。</p>
                 </div>
                 <div class="process-step">
                     <div class="process-number">4</div>
                     <h4>実施設計</h4>
-                    <p>工事に必要な詳細図面を作成し、仕様書や積算書類を準備します。</p>
+                    <p>工事に必要な詳細図面を作成し、仕様書や積算書類を整えます。</p>
                 </div>
                 <div class="process-step">
                     <div class="process-number">5</div>
-                    <h4>工事監理</h4>
-                    <p>設計図書に基づいて工事が適正に行われるよう、現場での監理業務を実施します。</p>
+                    <h4>監理</h4>
+                    <p>設計の意図が工事に正しく反映されるよう、現場を確認し、各種検査に対応します。</p>
                 </div>
                 <div class="process-step">
                     <div class="process-number">6</div>
                     <h4>竣工・引渡し</h4>
-                    <p>工事完了後の検査を行い、お客様への引渡しとアフターフォローを実施します。</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="expertise-section">
-        <div class="container">
-            <h2 class="section-title">専門分野</h2>
-            <p class="section-subtitle">Areas of Expertise</p>
-            <div class="expertise-grid">
-                               <div class="expertise-item">
-                    <h4>意匠設計</h4>
-                    <p>機能性と美しさを兼ね備えたデザインを追求し、お客様の理想を形にします。</p>
-                </div>
-                <div class="expertise-item">
-                    <h4>設備設計</h4>
-                    <p>快適で省エネルギーな建築設備の設計を行い、ランニングコストの削減に貢献します。</p>
-                </div>
-                 <div class="expertise-item">
-                    <h4>構造設計</h4>
-                    <p>安全性の高い構造設計を行います。木造から鉄筋コンクリート造まで幅広く対応可能です。</p>
-                </div>
-                <div class="expertise-item">
-                    <h4>テナント設計</h4>
-                    <p>ビル建築などのA・B・C工事設計にも対応し、多様なニーズにお答えます。</p>
-                </div>
-                <div class="expertise-item">
-                    <h4>BIM設計</h4>
-                    <p>最新のBIM技術を活用し、効率的で精度の高い設計を行います。</p>
-                </div>
-                <div class="expertise-item">
-                    <h4>特殊調査</h4>
-                    <p>最先端機器を使った調査が可能です。高所や狭小空間はドローン技術を使って点検します。</p>
+                    <p>完了検査を経てお引渡しし、その後のアフターフォローまで対応します。</p>
                 </div>
             </div>
         </div>

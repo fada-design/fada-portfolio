@@ -10,30 +10,40 @@
 
         .hero {
             background: white;
-            padding: 12rem 2rem 4rem;
+            padding: 9rem 2rem 4rem;
             min-height: 100vh;
         }
 
+        /* 見出しは画像の上に重ねて配置（.hero-image-section の中に置く） */
         .hero-text-section {
-            max-width: 1000px;
-            margin: 0 auto 1rem;
+            position: absolute;
+            top: 3.5rem;
+            left: 4rem;
+            right: 4rem;
+            max-width: none;
+            margin: 0;
             text-align: left;
-            position: relative;
             z-index: 2;
         }
 
         .hero-text-section h1 {
-             font-size: 3.5rem;
+             font-size: clamp(2rem, 4.2vw, 3.5rem);
              font-weight: 700;
-             line-height: 1.6;
+             line-height: 1.45;
              letter-spacing: 0.08em;
-             margin-bottom: 0.5rem;
-             text-indent: 1em;
-             color: #2a4a5a;
-             -webkit-text-fill-color: #2a4a5a;
-             text-shadow: 0 0 10px rgba(255, 255, 255, 0.95),  /* 0.8→0.95 */
-                          0 0 20px rgba(255, 255, 255, 0.7),   /* 0.5→0.7 */
-                          0 0 30px rgba(255, 255, 255, 0.5);   /* 0.3→0.5 */
+             margin: 0;
+             text-indent: 0;
+             background: none;
+             filter: none;
+             color: #fff;
+             -webkit-text-fill-color: #fff;
+             text-shadow: 0 2px 6px rgba(0, 0, 0, 0.55),
+                          0 0 28px rgba(0, 0, 0, 0.45);
+        }
+
+        /* 見出しは「建築を、／その真価へと拓く使命」の2行で見せる */
+        .hero-text-section h1 span {
+            display: block;
         }
 
         .hero-text-section p {
@@ -47,7 +57,7 @@
 
         .hero-image-section {
             max-width: 1400px;
-            margin: -6rem auto 0;
+            margin: 0 auto;
             height: 60vh;
             position: relative;
             overflow: hidden;
@@ -62,6 +72,16 @@
             height: 100%;
             object-fit: cover;
             animation: slowPan 30s ease-in-out infinite alternate;
+        }
+
+        /* 見出しを読みやすくするため、画像の上部をわずかに暗くする */
+        .hero-image-section::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(8, 18, 30, 0.55) 0%, rgba(8, 18, 30, 0.15) 38%, rgba(8, 18, 30, 0) 60%);
+            pointer-events: none;
+            z-index: 1;
         }
 
         @keyframes slowPan {
@@ -480,17 +500,21 @@
         /* ヒーローセクション固有のレスポンシブ調整 */
         @media (max-width: 768px) {
             .hero {
-                padding: 8rem 1rem 3rem;
+                padding: 6rem 1rem 3rem;
                 overflow-x: hidden;
             }
             
             .hero-text-section {
                 max-width: 100%;
-                padding: 0 1rem;
+                padding: 0;
+                top: 1.5rem;
+                left: 1.25rem;
+                right: 1.25rem;
             }
             
             .hero-text-section h1 {
-                font-size: 2rem;
+                font-size: clamp(1.3rem, 6.4vw, 2rem);
+                line-height: 1.4;
                 text-indent: 0;
                 word-wrap: break-word;
             }
@@ -502,7 +526,7 @@
             
             .hero-image-section {
                 max-width: 100%;
-                margin: -4rem 0 0 0;
+                margin: 0;
                 height: 40vh;
                 border-radius: 8px;
             }
@@ -517,16 +541,18 @@
         
         @media (max-width: 480px) {
             .hero {
-                padding: 7rem 0.5rem 2rem;
+                padding: 6rem 0.5rem 2rem;
                 overflow-x: hidden;
             }
             
             .hero-text-section {
-                padding: 0 0.5rem;
+                padding: 0;
+                left: 1rem;
+                right: 1rem;
             }
             
             .hero-text-section h1 {
-                font-size: 1.8rem;
+                font-size: clamp(1.3rem, 6.4vw, 2rem);
                 line-height: 1.4;
                 text-indent: 0;
             }
@@ -538,7 +564,7 @@
             }
             
             .hero-image-section {
-                margin: -3rem 0 0 0;
+                margin: 0;
                 height: 35vh;
                 border-radius: 6px;
             }
@@ -580,14 +606,11 @@
     </div>
 
     <div class="hero">
-        <div class="hero-text-section">
-            <h1>建築を革新していく使命</h1>
-            <p>
-                環境と人が互いに自律し、調和できる未来。そして建築は次の時代へ、その変遷を担う。
-            </p>
-        </div>
         <div class="hero-image-section">
             <img src="./images/hero-image.jpg" alt="建築作品">
+            <div class="hero-text-section">
+                <h1><span>建築を、</span><span>その真価へと拓く使命</span></h1>
+            </div>
         </div>
     </div>
 
@@ -605,6 +628,11 @@
         <div class="container">
             <h2 class="section-title">サービス</h2>
             <p class="section-subtitle">Services</p>
+            <!-- リード文は services.html の .services-overview と同じ文面にそろえること -->
+            <div class="services-overview">
+                <p>私たちは、建物の真価を引き出す設計事務所です。</p>
+                <p>調査・診断から設計、監理までを一貫して手がけ、建物の性能と価値を高めます。</p>
+            </div>
             <div id="services-content" class="services-grid">
                 <!-- コンテンツはJavaScriptで読み込まれます -->
             </div>
